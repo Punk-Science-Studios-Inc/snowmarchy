@@ -15,6 +15,7 @@ Item {
   readonly property bool ready: shell !== null && manifest !== null
   readonly property bool localMode: ready && !!settings && settings.snowAnyway && settings.probability > 0
   readonly property string weatherUrl: ready ? Snow.weatherUrl(settings) : ""
+  readonly property int frequencyInterval: (settings?.frequencyMinutes ?? Snow.defaultFrequencyMinutes) * 60 * 1000
   readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME")
     || Quickshell.env("HOME") + "/.config"
   property string settingsPath: configHome + "/snowmarchy.json"
@@ -59,15 +60,6 @@ Item {
       shell.summon(manifest.id, JSON.stringify(event))
   }
 
-  function scheduleLocalSnow() {
-    if (localMode) {
-      localSchedule.interval = Snow.localDelay(Math.random)
-      localSchedule.restart()
-    } else {
-      localSchedule.stop()
-    }
-  }
-
   onWeatherUrlChanged: {
     if (weatherUrl) {
       weatherSchedule.restart()
@@ -76,8 +68,6 @@ Item {
       weather.running = false
     }
   }
-
-  onLocalModeChanged: scheduleLocalSnow()
 
   FileView {
     id: preferences
@@ -105,19 +95,17 @@ Item {
 
   Timer {
     id: weatherSchedule
-    interval: 60 * 60 * 1000
+    interval: root.frequencyInterval
     repeat: true
     triggeredOnStart: true
     onTriggered: root.checkWeather()
   }
 
   Timer {
-    id: localSchedule
-    onTriggered: {
-      if (root.localMode)
-        root.rollForSnow()
-      root.scheduleLocalSnow()
-    }
+    interval: root.frequencyInterval
+    running: root.localMode
+    repeat: true
+    onTriggered: root.rollForSnow()
   }
 
   Process {

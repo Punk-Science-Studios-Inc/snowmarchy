@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 import qs.Commons as Commons
+import "Snow.js" as Snow
 
 Window {
   id: window
@@ -40,6 +41,7 @@ Window {
     if (current) {
       anyway.checked = current.snowAnyway
       probability.value = current.probability
+      frequency.value = current.frequencyMinutes
       latitude.text = current.latitude === null ? "" : String(current.latitude)
       longitude.text = current.longitude === null ? "" : String(current.longitude)
     }
@@ -121,8 +123,9 @@ Window {
       }
     }
 
-    RowLayout {
+    GridLayout {
       Layout.fillWidth: true
+      columns: 2
 
       Label {
         id: chanceLabel
@@ -136,6 +139,21 @@ Window {
         from: 0
         to: 100
         value: 50
+        editable: true
+      }
+
+      Label {
+        id: frequencyLabel
+        text: strings.t("settings.frequency")
+        textFormat: Text.PlainText
+      }
+
+      SpinBox {
+        id: frequency
+        Accessible.name: frequencyLabel.text
+        from: 1
+        to: Snow.maximumFrequencyMinutes
+        value: Snow.defaultFrequencyMinutes
         editable: true
       }
     }
@@ -168,6 +186,7 @@ Window {
           window.service.saveSettings({
             snowAnyway: anyway.checked,
             probability: probability.value,
+            frequencyMinutes: frequency.value,
             latitude: window.readCoordinate(latitude),
             longitude: window.readCoordinate(longitude)
           })

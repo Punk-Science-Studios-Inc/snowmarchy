@@ -1,5 +1,8 @@
 .pragma library
 
+const defaultFrequencyMinutes = 60
+const maximumFrequencyMinutes = 1440
+
 function settings(text) {
   if (text.length > 4096)
     return null
@@ -17,11 +20,18 @@ function settings(text) {
     if (typeof snowAnyway !== "boolean")
       return null
 
+    const frequencyMinutes = value.frequencyMinutes === undefined
+      ? defaultFrequencyMinutes : value.frequencyMinutes
+    if (!Number.isInteger(frequencyMinutes) || frequencyMinutes < 1
+        || frequencyMinutes > maximumFrequencyMinutes)
+      return null
+
     return {
       latitude: coordinate(value.latitude, 90),
       longitude: coordinate(value.longitude, 180),
       probability: probability,
-      snowAnyway: snowAnyway
+      snowAnyway: snowAnyway,
+      frequencyMinutes: frequencyMinutes
     }
   } catch (error) {
     return null
@@ -58,10 +68,6 @@ function temperature(output) {
 
 function isCold(degrees) {
   return Number.isFinite(degrees) && degrees < 5
-}
-
-function localDelay(random) {
-  return (30 + Math.floor(random() * 61)) * 60 * 1000
 }
 
 function snowfall(probability, random) {

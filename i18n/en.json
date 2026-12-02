@@ -1,11 +1,12 @@
 {
   "settings.title": "Snowmarchy settings",
   "settings.snowAnyway": "Snow anyway",
-  "settings.localHelp": "Use a random 30–90 minute interval. Weather and location are skipped.",
-  "settings.weatherHelp": "Enter approximate coordinates to check Open-Meteo once an hour.",
+  "settings.localHelp": "Roll for snow at the set frequency without checking weather or location.",
+  "settings.weatherHelp": "Enter approximate coordinates to check Open-Meteo at the set frequency.",
   "settings.latitude": "Latitude",
   "settings.longitude": "Longitude",
   "settings.probability": "Snow chance (%)",
+  "settings.frequency": "Snowfall frequency (minutes)",
   "settings.save": "Save",
   "settings.cancel": "Cancel",
   "settings.saveFailed": "Could not save Snowmarchy settings."

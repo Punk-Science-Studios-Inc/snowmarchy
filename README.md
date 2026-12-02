@@ -1,10 +1,12 @@
 # Snowmarchy
 
-Snowmarchy adds click-through snowfall to every connected monitor on Omarchy. Flakes collect in uneven piles up to five pixels deep. Every 30 seconds the bottom layer melts and the snow settles by one pixel. Piles clear when the snowfall ends.
+Light snow because it is the season! Snowmarchy adds unobtrusive click-through snowfall to every connected monitor on Omarchy. Flakes collect at the bottom of the screen (with limited height).
 
 ## Install
 
-Requires Omarchy 4.5 or newer with the Quattro shell. Weather mode uses `/usr/bin/curl` (8.4 or newer). Snow anyway and the manual preview work without curl.
+Requires Omarchy 4.5 or newer with the Quattro shell. Weather mode uses `/usr/bin/curl` (8.4 or newer).
+
+Use the "Snow Anyway" setting in the plugin settings to randomly snow without weather awareness.
 
 For a Git-hosted copy, run `omarchy plugin add <repository-url> --enable`, replacing `<repository-url>` with the plugin repository URL. To try a local checkout, run these commands from its root.
 
@@ -40,8 +42,9 @@ For a menu shortcut, add this entry inside `~/.config/omarchy/extensions/omarchy
 }
 ```
 
-- **Weather mode** checks as soon as both coordinates are set and then hourly. Below 5 °C, each check rolls the configured snow chance. Leave either coordinate blank to pause weather checks.
-- **Snow anyway** rolls the same chance after a fresh, uniformly random interval of 30–90 minutes, with zero weather or location requests.
+- **Weather mode** checks as soon as both coordinates are set and then at the configured frequency. Below 5 °C, each check rolls the configured snow chance. Leave either coordinate blank to pause weather checks.
+- **Snow anyway** rolls at the configured frequency without checking weather or location.
+- **Snowfall frequency** defaults to 60 minutes. Enter a whole number from 1 to 1,440 minutes (24 hours) to set how often either mode checks for a chance to start snowfall.
 - **Snow chance** defaults to 50%. Set it to 0% to pause automatic snowfall. Successful rolls pick a duration of 2–10 minutes and one of three densities.
 
 To end a snowfall early, run `omarchy-shell shell hide io.github.punk-science-studios-inc.snowmarchy`.
